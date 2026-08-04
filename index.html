@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional Portfolio of R. Sivansakthi - Software Engineer, Full Stack Developer, and Java Developer. Check out projects, certificates, and achievements.">
+    <meta name="author" content="R. Sivansakthi">
+    <title>R. Sivansakthi | Premium Developer Portfolio</title>
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- CDN Library Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Splash Screen (Highest Priority) -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-text">
+                <span class="splash-letter">R</span><span class="splash-letter">.</span><span
+                    class="splash-letter">S</span><span class="splash-letter">.</span><span
+                    class="splash-letter">&nbsp;</span><span class="splash-letter">S</span><span
+                    class="splash-letter">a</span><span class="splash-letter">k</span><span
+                    class="splash-letter">t</span><span class="splash-letter">h</span><span
+                    class="splash-letter">i</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Background Layers -->
+    <div id="particles-js"></div>
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <!-- Header & Navigation -->
+    <header class="navbar-header">
+        <div class="scroll-progress-container">
+            <div class="scroll-progress-bar" id="scroll-progress"></div>
+        </div>
+        <nav class="navbar container">
+            <a href="#home" class="nav-logo">R. Sivansakthi</a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#internship" class="nav-link">Internship</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section section-padding">
+            <div class="container hero-grid">
+                <div class="hero-content" data-aos="fade-right">
+                    <span class="hero-welcome">Hi, I'm</span>
+                    <h1 class="hero-title">R. Sivansakthi</h1>
+                    <div class="hero-subtitle">
+                        <span class="typed-text"></span>
+                        <span class="typed-cursor">|</span>
+                    </div>
+                    <p class="hero-description">
+                        Computer Science undergraduate with hands-on experience building full-stack, AI-integrated
+                        applications. Highly skilled in Java, Python, and modern web frameworks, with a passion for
+                        writing clean, efficient code and resolving complex problems.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="resume/resume.pdf" download class="btn btn-primary"><i
+                                class="fa-solid fa-download"></i> Download Resume</a>
+                        <a href="#projects" class="btn btn-secondary">View Projects</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                    </div>
+                    <div class="hero-socials">
+                        <a href="https://github.com/Sivansakthi007" target="_blank" aria-label="GitHub"
+                            class="social-icon"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com/in/sivansakthi" target="_blank" aria-label="LinkedIn"
+                            class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:sivansakthi121@gmail.com" aria-label="Email" class="social-icon"><i
+                                class="fa-solid fa-envelope"></i></a>
+                        <a href="tel:+917448353861" aria-label="Phone" class="social-icon"><i
+                                class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-image-area" data-aos="fade-left">
+                    <!-- Clean, static professional frame as explicitly requested (no floating/rotating/scaling animations) -->
+                    <div class="profile-frame">
+                        <img src="images/profile.jpg" alt="R. Sivansakthi Profile" class="profile-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Who I Am</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-info" data-aos="fade-right">
+                        <h3>Professional Summary</h3>
+                        <p>
+                            Computer Science undergraduate (CGPA 8.3) with hands-on experience building full-stack,
+                            AI-integrated web and mobile applications using Java, Python, JavaScript, Spring Boot,
+                            Node.js, FastAPI, and Next.js.
+                        </p>
+                        <p>
+                            Skilled at designing REST APIs, relational databases, and secure authentication systems,
+                            with a track record of shipping six end-to-end projects and winning a department-level
+                            hackathon.
+                        </p>
+
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-brain highlight-icon"></i>
+                                <div>
+                                    <h4>Passion for AI</h4>
+                                    <p>Integrating machine learning and NLP models into scalable web interfaces using
+                                        FastAPI and Transformers.</p>
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-code highlight-icon"></i>
+                                <div>
+                                    <h4>Full Stack Development</h4>
+                                    <p>Designing elegant user interfaces backed by performant REST APIs, JWT security,
+                                        and structured databases.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-timeline" data-aos="fade-left">
+                        <h3>Quick Profile</h3>
+                        <div class="info-timeline">
+                            <div class="timeline-detail">
+                                <span class="detail-label">Institution</span>
+                                <span class="detail-val">J.P. College of Engineering, Tenkasi</span>
+                            </div>
+                            <div class="timeline-detail">
+                                <span class="detail-label">Degree</span>
+                                <span class="detail-val">Bachelor of Engineering (B.E.) in CSE</span>
+                            </div>
+                            <div class="timeline-detail">
+                                <span class="detail-label">CGPA</span>
+                                <span class="detail-val highlight-val">8.3 / 10</span>
+                            </div>
+                            <div class="timeline-detail">
+                                <span class="detail-label">Career Objective</span>
+                                <span class="detail-val">Seeking a Software Engineer / Full Stack Developer role to
+                                    build scalable, real-world software solutions.</span>
+                            </div>
+                            <div class="timeline-detail">
+                                <span class="detail-label">Languages</span>
+                                <span class="detail-val">English, Tamil</span>
+                            </div>
+                            <div class="timeline-detail">
+                                <span class="detail-label">Born</span>
+                                <span class="detail-val">April 2005</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">What I Do</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Programming languages -->
+                    <div class="skills-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-terminal card-icon"></i>
+                            <h3>Programming</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Java</span><span>90%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Python</span><span>85%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="85%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>JavaScript</span><span>80%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>HTML & CSS</span><span>90%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>SQL</span><span>85%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="85%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>C</span><span>75%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks -->
+                    <div class="skills-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-layer-group card-icon"></i>
+                            <h3>Frameworks</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Spring Boot</span><span>80%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Node.js / Express</span><span>80%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>FastAPI</span><span>75%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="75%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Flutter</span><span>85%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="85%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Next.js / React</span><span>75%</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 0;" data-progress="75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Databases & Tools -->
+                    <div class="skills-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="skills-card-header">
+                            <i class="fa-solid fa-database card-icon"></i>
+                            <h3>Databases & Tools</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item-group">
+                                <h4>Databases</h4>
+                                <div class="skill-item">
+                                    <div class="skill-info"><span>MySQL</span><span>85%</span></div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 0;" data-progress="85%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info"><span>PostgreSQL</span><span>80%</span></div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 0;" data-progress="80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item-group" style="margin-top: 1.5rem;">
+                                <h4>Tools & Platforms</h4>
+                                <div class="skill-item">
+                                    <div class="skill-info"><span>Git & GitHub</span><span>90%</span></div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 0;" data-progress="90%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info"><span>VS Code</span><span>95%</span></div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 0;" data-progress="95%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Academic Journey</span>
+                    <h2 class="section-title">Education</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="education-timeline">
+                    <!-- Timeline Line -->
+                    <div class="timeline-line"></div>
+
+                    <!-- Item 1 B.E. -->
+                    <div class="education-item" data-aos="fade-up">
+                        <div class="timeline-dot"></div>
+                        <div class="education-card">
+                            <span class="edu-duration">Current (Undergrad)</span>
+                            <h3>Bachelor of Engineering (B.E.)</h3>
+                            <span class="edu-spec">Computer Science and Engineering</span>
+                            <h4 class="edu-school">J.P. College of Engineering, Tenkasi</h4>
+                            <p class="edu-score">Maintained CGPA: <strong>8.3 / 10.0</strong></p>
+                            <p class="edu-desc">Gained comprehensive exposure to computer architecture, systems
+                                programming, database management, web technologies, and AI algorithms. Active
+                                participant in technical clubs and college hackathons.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 School -->
+                    <div class="education-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="timeline-dot"></div>
+                        <div class="education-card">
+                            <span class="edu-duration">Completed 2022</span>
+                            <h3>Higher Secondary Education (12th)</h3>
+                            <span class="edu-spec">State Board (Science & Mathematics)</span>
+                            <h4 class="edu-school">Government Higher Secondary School, Sambavarvadakarai</h4>
+                            <p class="edu-score">Percentage: <strong>69.67%</strong></p>
+                            <p class="edu-desc">Completed high school with focus on Mathematics, Physics, Chemistry, and
+                                Computer Science foundation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internship Section -->
+        <section id="internship" class="internship-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Professional Experience</span>
+                    <h2 class="section-title">Internship</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="internship-card-container" data-aos="fade-up">
+                    <div class="internship-card">
+                        <div class="internship-header">
+                            <div class="intern-title-group">
+                                <h3>Mobile App Development Intern</h3>
+                                <span class="intern-comp">Self-Directed Internship / Agency Assignment</span>
+                            </div>
+                            <span class="intern-badge">Flutter Development</span>
+                        </div>
+                        <div class="internship-body">
+                            <p class="internship-summary">
+                                Designed, developed, and deployed cross-platform mobile applications using Flutter and
+                                Dart, ensuring performance optimization and native feel across mobile screen sizes.
+                            </p>
+
+                            <h4>Responsibilities & Contributions:</h4>
+                            <ul class="internship-points">
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>REST APIs Integration:</strong>
+                                    Programmed seamless client-server integrations to fetch, post, and sync remote data
+                                    fields asynchronously.</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Performance Tuning:</strong>
+                                    Optimized app rendering speeds, memory usage, state management protocols, and assets
+                                    compression to reduce loading times.</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>Responsive Layouts:</strong>
+                                    Engineered layout grids to guarantee high-fidelity interfaces across varied Android
+                                    and iOS viewport resolutions.</li>
+                                <li><i class="fa-solid fa-circle-check"></i> <strong>System Debugging:</strong>
+                                    Systematically detected, isolated, and resolved native UI anomalies, network latency
+                                    issues, and platform exceptions.</li>
+                            </ul>
+
+                            <div class="internship-tech">
+                                <span>Flutter</span>
+                                <span>Dart</span>
+                                <span>REST APIs</span>
+                                <span>State Management</span>
+                                <span>Git & Github</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Most Important) -->
+        <section id="projects" class="projects-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">My Creations</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <!-- Projects grid: 3 col desktop, 2 col tablet, 1 col mobile -->
+                <div class="projects-grid">
+                    <!-- Project 1: Campus Voice -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="50">
+                        <div class="project-img-wrapper">
+                            <img src="projects/campus_voice.jpg" alt="Campus Voice Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/campus_voice.mp4', 'Campus Voice – Smart Grievance Redressal System')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">AI Web Application</span>
+                            <h3 class="project-title">Campus Voice</h3>
+                            <p class="project-desc">
+                                AI-powered smart grievance management system facilitating complaint submissions,
+                                automated text classification, severity prediction, and admin resolution workflows.
+                            </p>
+                            <div class="project-tech">
+                                <span>Next.js</span>
+                                <span>Node/Express</span>
+                                <span>FastAPI</span>
+                                <span>MySQL</span>
+                                <span>JWT</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007/Campus-Voice" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Req-Shield -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-img-wrapper">
+                            <img src="projects/req_shield.jpg" alt="Req-Shield Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/req_shield.mp4', 'Req-Shield – AI Software Requirements Ambiguity Detector')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">NLP Platform</span>
+                            <h3 class="project-title">Req-Shield</h3>
+                            <p class="project-desc">
+                                AI platform detecting and classifying ambiguities in software requirement specifications
+                                (SRS) using Transformer models, with rewriting and version control.
+                            </p>
+                            <div class="project-tech">
+                                <span>Next.js</span>
+                                <span>Node.js</span>
+                                <span>FastAPI</span>
+                                <span>PostgreSQL</span>
+                                <span>NLP</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007/Req-Shield" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: AI Interview Coach -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="project-img-wrapper">
+                            <img src="projects/ai_coach.jpg" alt="AI Interview Coach Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/ai_coach.mp4', 'AI Interview & Resume Coach')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Career Tech</span>
+                            <h3 class="project-title">AI Interview & Resume Coach</h3>
+                            <p class="project-desc">
+                                Platform covering resume analytics, ATS scoring, mock interviews, AI-generated
+                                questions, and placement gap analysis with personalized roadmap.
+                            </p>
+                            <div class="project-tech">
+                                <span>Spring Boot</span>
+                                <span>Next.js</span>
+                                <span>FastAPI</span>
+                                <span>PostgreSQL</span>
+                                <span>ATS AI</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007/AI-Interview-Resume-Coach" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Recipe Recommender -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="50">
+                        <div class="project-img-wrapper">
+                            <img src="projects/recipe.jpg" alt="Recipe Recommender Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/recipe.mp4', 'Recipe Recommender – Sustainability Web App')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Sustainable Dev</span>
+                            <h3 class="project-title">Recipe Recommender</h3>
+                            <p class="project-desc">
+                                A responsive client-side web application suggesting recipes based on user ingredients,
+                                reducing food waste and supporting sustainable living.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Responsive Grid</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Resume Builder Mobile App -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-img-wrapper">
+                            <img src="projects/resume_builder.jpg" alt="Resume Builder Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/resume_builder.mp4', 'Resume Builder Mobile Application')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Mobile App</span>
+                            <h3 class="project-title">Resume Builder</h3>
+                            <p class="project-desc">
+                                Cross-platform mobile app enabling dynamic profile forms, live CV generation templates,
+                                instant PDF renders, and storage export triggers.
+                            </p>
+                            <div class="project-tech">
+                                <span>Flutter</span>
+                                <span>Dart</span>
+                                <span>PDF Rendering</span>
+                                <span>Mobile UI</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007/Resume-Builder" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: TypeSprint -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="project-img-wrapper">
+                            <img src="projects/typesprint.jpg" alt="TypeSprint Cover" class="project-cover">
+                            <div class="project-overlay">
+                                <button class="btn btn-watch"
+                                    onclick="openVideoModal('projects/typesprint.mp4', 'TypeSprint – Keyboard Typing Platform')"><i
+                                        class="fa-solid fa-play"></i> Watch Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Web Utility</span>
+                            <h3 class="project-title">TypeSprint</h3>
+                            <p class="project-desc">
+                                High-fidelity typing test application computing real-time Words Per Minute (WPM),
+                                accuracy, detailed error heatmaps, and local practice runs.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>Vanilla JS</span>
+                                <span>LocalStorage</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sivansakthi007/TypeSprint" target="_blank"
+                                    class="project-btn btn-git"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="#" class="project-btn btn-live"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom YouTube-Style Video Player Modal -->
+        <div id="video-modal" class="modal-overlay">
+            <div class="modal-wrapper">
+                <div class="modal-header">
+                    <h3 id="modal-video-title">Project Video Demo</h3>
+                    <button class="modal-close" onclick="closeVideoModal()" aria-label="Close modal"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="video-container">
+                    <video id="demo-video" src="" preload="metadata"></video>
+
+                    <!-- Premium Custom Controls -->
+                    <div class="video-controls">
+                        <div class="progress-bar-container" id="video-progress-container">
+                            <div class="video-progress-bar" id="video-progress"></div>
+                        </div>
+                        <div class="controls-row">
+                            <div class="controls-left">
+                                <button id="play-pause-btn" class="control-btn" aria-label="Play/Pause"><i
+                                        class="fa-solid fa-play"></i></button>
+                                <span class="time-display" id="time-display">0:00 / 0:00</span>
+                            </div>
+                            <div class="controls-right">
+                                <div class="volume-container">
+                                    <button id="volume-btn" class="control-btn" aria-label="Mute/Unmute"><i
+                                            class="fa-solid fa-volume-high"></i></button>
+                                    <input type="range" id="volume-slider" class="volume-slider" min="0" max="1"
+                                        step="0.1" value="1">
+                                </div>
+                                <button id="fullscreen-btn" class="control-btn" aria-label="Toggle Fullscreen"><i
+                                        class="fa-solid fa-expand"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="certificates-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Credentials</span>
+                    <h2 class="section-title">Certifications</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <!-- Swiper Certificates Container -->
+                <div class="swiper cert-swiper" data-aos="fade-up">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(0)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-1.jpeg"
+                                    alt="Learning Full Stack Development - Infosys Springboard" class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Full Stack Development</h3>
+                                <span>Infosys Springboard</span>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(1)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-2.jpeg" alt="PostgreSQL Course - Infosys Springboard"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>PostgreSQL Course</h3>
+                                <span>Infosys Springboard</span>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(2)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-3.jpeg" alt="Diploma in MS Office" class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Diploma in MS Office</h3>
+                                <span>Word, Excel, PowerPoint</span>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(3)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-4.jpeg" alt="Python Intermediate Certification - SoloLearn"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Python Intermediate</h3>
+                                <span>SoloLearn</span>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(4)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-5.jpeg" alt="Machine Learning Beginner - SoloLearn"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Machine Learning (Beginner)</h3>
+                                <span>SoloLearn</span>
+                            </div>
+                        </div>
+                        <!-- Slide 6 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(5)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-6.jpeg"
+                                    alt="HTML, CSS, JS for Beginners - IBM Skills Network" class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Web Development Fundamentals</h3>
+                                <span>IBM Skills Network</span>
+                            </div>
+                        </div>
+                        <!-- Slide 7 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(6)">
+                            <div class="cert-img-container">
+                                <img src="certificates/cert-7.jpeg" alt="DevOps CI/CD - Infosys Springboard"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Continuous Integration & Delivery</h3>
+                                <span>Infosys Springboard</span>
+                            </div>
+                        </div>
+                        <!-- Slide 8 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(7)">
+                            <div class="cert-img-container">
+                                <img src="certificates/department_level_winner.jpeg"
+                                    alt="Department Hackathon Winner - J.P. College of Engineering"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Department Hackathon Winner</h3>
+                                <span>J.P. College of Engineering (CSE Dept)</span>
+                            </div>
+                        </div>
+                        <!-- Slide 9 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(8)">
+                            <div class="cert-img-container">
+                                <img src="certificates/zoho_creator.jpeg"
+                                    alt="Zoho Creator Training - Young Creators Program" class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>Zoho Creator Training</h3>
+                                <span>Zoho (Young Creators Program)</span>
+                            </div>
+                        </div>
+                        <!-- Slide 10 -->
+                        <div class="swiper-slide cert-slide" onclick="openCertLightbox(9)">
+                            <div class="cert-img-container">
+                                <img src="certificates/ai_green_skill.jpeg"
+                                    alt="AI Green Skills Workshop - Commonwealth of Learning & Microsoft"
+                                    class="cert-thumbnail">
+                                <div class="cert-overlay">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span>Zoom View</span>
+                                </div>
+                            </div>
+                            <div class="cert-details">
+                                <h3>AI Green Skills Workshop</h3>
+                                <span>Commonwealth of Learning / Microsoft</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Navigation Buttons -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fullscreen Certificate Lightbox Overlay -->
+        <div id="cert-lightbox" class="lightbox-overlay">
+            <button class="lightbox-close" onclick="closeCertLightbox()" aria-label="Close Lightbox"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <button class="lightbox-btn lightbox-prev" onclick="prevCert()" aria-label="Previous image"><i
+                    class="fa-solid fa-chevron-left"></i></button>
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Fullscreen Certificate">
+                <div class="lightbox-caption" id="lightbox-caption">Certificate Detail</div>
+            </div>
+            <button class="lightbox-btn lightbox-next" onclick="nextCert()" aria-label="Next image"><i
+                    class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="achievements-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Highlights</span>
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="achievements-grid">
+                    <!-- Achievement 1: Hackathon -->
+                    <div class="achievement-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="ach-badge">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter" data-target="1">0</span>
+                        </div>
+                        <h3>Department Hackathon Winner</h3>
+                        <p>Secured first place in department-level software product hackathon for executing modular
+                            backend interfaces and database schemas.</p>
+                        <button class="ach-link-btn" onclick="openCertLightbox(7)">
+                            <i class="fa-solid fa-eye"></i> View Certificate
+                        </button>
+                    </div>
+
+                    <!-- Achievement 2: CGPA -->
+                    <div class="achievement-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="ach-badge">
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter" data-target="8" data-decimal="3">0</span><span
+                                class="counter-decimal">.3</span>
+                        </div>
+                        <h3>CGPA Above 8.2</h3>
+                        <p>Consistently maintained excellent academic standings (currently 8.3 CGPA) in Bachelor of
+                            Engineering - Computer Science with zero arrears.</p>
+                    </div>
+
+                    <!-- Achievement 3: Zoho -->
+                    <div class="achievement-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="ach-badge">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter" data-target="1">0</span>
+                        </div>
+                        <h3>Zoho Creator Training</h3>
+                        <p>Completed the Young Creators Program, mastering Deluge scripting, automated workflows, custom
+                            forms, and database reports.</p>
+                        <button class="ach-link-btn" onclick="openCertLightbox(8)">
+                            <i class="fa-solid fa-eye"></i> View Certificate
+                        </button>
+                    </div>
+
+                    <!-- Achievement 4: AI Green -->
+                    <div class="achievement-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="ach-badge">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter" data-target="1">0</span>
+                        </div>
+                        <h3>AI Green Skills Workshop</h3>
+                        <p>Explored computational models and machine learning pipelines targeted at environmental
+                            sustainability and ecological social-impact workflows.</p>
+                        <button class="ach-link-btn" onclick="openCertLightbox(9)">
+                            <i class="fa-solid fa-eye"></i> View Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="resume-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Curriculum Vitae</span>
+                    <h2 class="section-title">My Resume</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="resume-wrapper" data-aos="fade-up">
+                    <div class="resume-preview-card">
+                        <div class="resume-preview-header">
+                            <div class="circle circle-red"></div>
+                            <div class="circle circle-yellow"></div>
+                            <div class="circle circle-green"></div>
+                            <span class="preview-filename">Sivansakthi_Resume.pdf</span>
+                        </div>
+                        <div class="resume-preview-body">
+                            <!-- Premium resume snapshot UI layout -->
+                            <div class="mock-resume">
+                                <div class="mock-header">
+                                    <h2>R. SIVANSAKTHI</h2>
+                                    <span>sivansakthi121@gmail.com | github.com/Sivansakthi007</span>
+                                </div>
+                                <div class="mock-line"></div>
+                                <div class="mock-section">
+                                    <div class="mock-sec-title">PROFESSIONAL SUMMARY</div>
+                                    <p>Computer Science undergraduate with hands-on experience building full-stack,
+                                        AI-integrated web and mobile applications using Java, Python, Spring Boot,
+                                        FastAPI, and Node.js.</p>
+                                </div>
+                                <div class="mock-section">
+                                    <div class="mock-sec-title">TECHNICAL SKILLS</div>
+                                    <p><strong>Languages:</strong> Java, Python, C, JavaScript, SQL, HTML/CSS</p>
+                                    <p><strong>Frameworks:</strong> Next.js, React.js, Spring Boot, Node.js, FastAPI,
+                                        Flutter</p>
+                                </div>
+                                <div class="mock-section">
+                                    <div class="mock-sec-title">EDUCATION</div>
+                                    <p><strong>B.E. Computer Science:</strong> J.P. College of Engineering (CGPA 8.3)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resume-actions">
+                        <h3>Review and Download My Profile</h3>
+                        <p>Looking for a talented developer to join your engineering team? Access my complete resume PDF
+                            details or download it directly to your device.</p>
+                        <div class="resume-btn-group">
+                            <a href="resume/resume.pdf" download class="btn btn-primary"><i
+                                    class="fa-solid fa-file-arrow-down"></i> Download PDF</a>
+                            <a href="resume/resume.pdf" target="_blank" class="btn btn-outline"><i
+                                    class="fa-solid fa-eye"></i> View Online</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section section-padding">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title">Contact Me</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info" data-aos="fade-right">
+                        <h3>Connect With Me</h3>
+                        <p>Have an interesting project, job placement opportunity, or general developer query? Reach out
+                            directly via form or through my official channels below.</p>
+
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="contact-text">
+                                    <h4>Phone</h4>
+                                    <a href="tel:+917448353861">+91 74483 53861</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <a href="mailto:sivansakthi121@gmail.com">sivansakthi121@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="contact-text">
+                                    <h4>Location</h4>
+                                    <span>Tenkasi, Tamil Nadu, India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="https://github.com/Sivansakthi007" target="_blank" aria-label="GitHub"><i
+                                    class="fa-brands fa-github"></i></a>
+                            <a href="https://linkedin.com/in/sivansakthi" target="_blank" aria-label="LinkedIn"><i
+                                    class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container" data-aos="fade-left">
+                        <form id="contact-form" class="contact-form" onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" placeholder="Placement Opportunity"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" placeholder="Hi Sakthi, I'd like to discuss..."
+                                    rows="5" required></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn" class="btn btn-primary submit-btn">
+                                <span class="btn-text">Send Message</span>
+                                <span class="btn-loader" style="display: none;"><i
+                                        class="fa-solid fa-circle-notch fa-spin"></i> Sending...</span>
+                                <span class="btn-success" style="display: none;"><i class="fa-solid fa-check"></i>
+                                    Sent!</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <span class="footer-logo">R. Sivansakthi</span>
+                <p>&copy; 2026. Handcrafted with precision.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://github.com/Sivansakthi007" target="_blank" aria-label="GitHub"><i
+                        class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/sivansakthi" target="_blank" aria-label="LinkedIn"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:sivansakthi121@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back To Top Button -->
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- CDN Library Scripts -->
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- AOS Scroll Reveal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Typed.js Typing Animation -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <!-- Swiper.js Slider -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Particles.js starry background -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <!-- Project Logic & Custom Animation scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

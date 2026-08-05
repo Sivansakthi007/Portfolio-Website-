@@ -18,6 +18,10 @@
     --accent-glow: rgba(255, 255, 255, 0.12);
     --accent-glow-strong: rgba(255, 255, 255, 0.3);
     
+    /* Profile Image Border & Glow Variables */
+    --profile-border: #00d2ff;
+    --profile-glow: rgba(0, 210, 255, 0.35);
+    
     --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     
@@ -40,6 +44,10 @@ body.light-theme {
     --accent: #2563eb;
     --accent-glow: rgba(37, 99, 235, 0.05);
     --accent-glow-strong: rgba(37, 99, 235, 0.15);
+    
+    /* Light Theme Profile Image Border & Glow Variables */
+    --profile-border: #2563eb;
+    --profile-glow: rgba(37, 99, 235, 0.25);
 }
 
 /* Specific Light Theme Styling Refinements */
@@ -590,21 +598,28 @@ img, video {
 
 .profile-frame {
     position: relative;
-    width: 320px;
-    height: 380px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1rem;
-    overflow: hidden;
+    width: 300px;
+    height: 400px; /* Perfect 3:4 Aspect Ratio (300px width, 400px height) */
+    background: transparent;
+    border: none;
+    padding: 0;
+    overflow: visible; /* Prevent shadow and glowing border clipping */
 }
 
 .profile-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 6px;
-    filter: grayscale(15%) contrast(105%);
+    border-radius: 50% / 50%; /* Smooth anti-aliased oval (ellipse) */
+    border: 2px solid var(--profile-border); /* Thin glowing outline (2px) */
+    box-shadow: 0 0 20px var(--profile-glow), 0 15px 35px rgba(0, 0, 0, 0.6); /* Subtle outer glow and soft depth shadow */
+    filter: none; /* Keep the professional studio lighting colors and skin tones realistic and untouched */
+    transition: var(--transition-smooth);
+}
+
+.profile-image:hover {
+    box-shadow: 0 0 25px var(--profile-glow), 0 18px 40px rgba(0, 0, 0, 0.7);
+    transform: translateY(-4px);
 }
 
 /* About Section */

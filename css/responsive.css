@@ -486,7 +486,7 @@ img, video {
     .profile-frame {
         width: min(280px, 80vw);
         height: auto;
-        aspect-ratio: 320/380;
+        aspect-ratio: 3 / 4;
     }
     
     .hero-description {
@@ -705,7 +705,7 @@ img, video {
     .profile-frame {
         width: min(240px, 80vw);
         height: auto;
-        aspect-ratio: 320/380;
+        aspect-ratio: 3 / 4;
     }
     
     /* Buttons stack vertically & full width */

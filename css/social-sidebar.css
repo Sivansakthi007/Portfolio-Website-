@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Slide-out Floating Social Sidebar - css/social-sidebar.css
+   ========================================================================== */
+
+:root {
+    --sidebar-bg: rgba(12, 12, 16, 0.65);
+    --sidebar-border: rgba(139, 92, 246, 0.3);
+    --sidebar-shadow: rgba(139, 92, 246, 0.15);
+    --sidebar-shadow-glow: rgba(139, 92, 246, 0.08);
+    --sidebar-text: #f3f4f6;
+    --sidebar-toggle-bg: rgba(12, 12, 16, 0.65);
+    --sidebar-toggle-border: rgba(139, 92, 246, 0.3);
+    
+    /* GitHub Brand Customization for Dark Mode */
+    --github-hover-bg: #f0f6fc;
+    --github-hover-color: #24292e;
+    --github-hover-glow: rgba(240, 246, 252, 0.4);
+    
+    /* Tooltip Colors */
+    --tooltip-bg: rgba(15, 15, 20, 0.95);
+    --tooltip-color: #ffffff;
+}
+
+body.light-theme {
+    --sidebar-bg: rgba(255, 255, 255, 0.7);
+    --sidebar-border: rgba(139, 92, 246, 0.4);
+    --sidebar-shadow: rgba(139, 92, 246, 0.12);
+    --sidebar-shadow-glow: rgba(139, 92, 246, 0.06);
+    --sidebar-text: #1f2937;
+    --sidebar-toggle-bg: rgba(255, 255, 255, 0.7);
+    --sidebar-toggle-border: rgba(139, 92, 246, 0.4);
+    
+    /* GitHub Brand Customization for Light Mode */
+    --github-hover-bg: #24292e;
+    --github-hover-color: #ffffff;
+    --github-hover-glow: rgba(36, 41, 46, 0.4);
+    
+    /* Tooltip Colors */
+    --tooltip-bg: rgba(255, 255, 255, 0.98);
+    --tooltip-color: #1f2937;
+}
+
+/* Sidebar Outer Container */
+.social-sidebar-container {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    pointer-events: none; /* Allows clicks to pass through spacer area */
+}
+
+/* Sidebar Glassmorphic Panel */
+.social-sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 12px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--sidebar-border);
+    box-shadow: 0 10px 30px var(--sidebar-shadow), 0 0 15px var(--sidebar-shadow-glow);
+    border-radius: 24px;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+    pointer-events: auto; /* Restores clickability inside the panel */
+}
+
+/* Sidebar Toggle Button */
+.social-sidebar-toggle {
+    position: absolute;
+    left: 100%;
+    margin-left: 15px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sidebar-toggle-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--sidebar-toggle-border);
+    color: var(--sidebar-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--sidebar-shadow);
+    transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+                margin-left 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+                background-color 0.3s, 
+                border-color 0.3s, 
+                box-shadow 0.3s;
+    pointer-events: auto; /* Restores clickability for the toggle */
+    outline: none;
+}
+
+.social-sidebar-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px var(--sidebar-border);
+}
+
+.social-sidebar-toggle:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Collapsed State Styles */
+.social-sidebar-container.collapsed .social-sidebar-panel {
+    transform: translateX(calc(-100% - 30px));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.social-sidebar-container.collapsed .social-sidebar-toggle {
+    left: 0;
+    margin-left: 0;
+}
+
+/* Individual Social Items */
+.social-sidebar-item {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease, 
+                background-color 0.3s ease, 
+                border-color 0.3s ease, 
+                color 0.3s ease;
+    outline: none;
+}
+
+/* Base Hover Scale & Color Transition */
+.social-sidebar-item:hover,
+.social-sidebar-item:focus-visible {
+    transform: scale(1.15);
+    color: #ffffff;
+}
+
+.social-sidebar-item:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+/* Specific Platform Branding on Hover */
+.social-sidebar-item.phone:hover,
+.social-sidebar-item.phone:focus-visible {
+    background-color: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+.social-sidebar-item.whatsapp:hover,
+.social-sidebar-item.whatsapp:focus-visible {
+    background-color: #25d366;
+    border-color: #25d366;
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+}
+
+.social-sidebar-item.email:hover,
+.social-sidebar-item.email:focus-visible {
+    background-color: #ea4335;
+    border-color: #ea4335;
+    box-shadow: 0 0 15px rgba(234, 67, 53, 0.5);
+}
+
+.social-sidebar-item.linkedin:hover,
+.social-sidebar-item.linkedin:focus-visible {
+    background-color: #0077b5;
+    border-color: #0077b5;
+    box-shadow: 0 0 15px rgba(0, 119, 181, 0.5);
+}
+
+.social-sidebar-item.github:hover,
+.social-sidebar-item.github:focus-visible {
+    background-color: var(--github-hover-bg);
+    border-color: var(--github-hover-bg);
+    color: var(--github-hover-color);
+    box-shadow: 0 0 15px var(--github-hover-glow);
+}
+
+/* Pure CSS Tooltips */
+.social-sidebar-item {
+    position: relative;
+}
+
+.social-sidebar-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 50%;
+    transform: translateY(-50%) scale(0.85);
+    background: var(--tooltip-bg);
+    color: var(--tooltip-color);
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid var(--sidebar-border);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    font-family: var(--font-body);
+}
+
+.social-sidebar-item::before {
+    content: '';
+    position: absolute;
+    left: calc(100% + 9px);
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: var(--tooltip-bg);
+    border-left: 1px solid var(--sidebar-border);
+    border-bottom: 1px solid var(--sidebar-border);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1000;
+}
+
+/* Tooltip Trigger on Hover and Focus */
+.social-sidebar-item:hover::after,
+.social-sidebar-item:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+.social-sidebar-item:hover::before,
+.social-sidebar-item:focus-visible::before {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive Styling
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    /* Hide Tooltips on Touch Screens */
+    .social-sidebar-item::after,
+    .social-sidebar-item::before {
+        display: none !important;
+    }
+    
+    .social-sidebar-container {
+        left: 12px;
+    }
+    
+    .social-sidebar-panel {
+        padding: 12px 8px;
+        gap: 10px;
+        border-radius: 20px;
+    }
+    
+    .social-sidebar-item {
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+    }
+    
+    .social-sidebar-toggle {
+        width: 32px;
+        height: 32px;
+        margin-left: 10px;
+    }
+}

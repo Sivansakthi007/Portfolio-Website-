@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initVideoModal();
     initCertLightbox();
+    initSocialSidebar();
 });
 
 /* --------------------------------------------------------------------------
@@ -716,3 +717,70 @@ function dismissToast(toast) {
         toast.remove();
     }, 400);
 }
+
+/* --------------------------------------------------------------------------
+   8. Slide-out Floating Social Sidebar
+   -------------------------------------------------------------------------- */
+function initSocialSidebar() {
+    const sidebarContainer = document.getElementById('social-sidebar-container');
+    const sidebarToggle = document.getElementById('social-sidebar-toggle');
+    const sidebarItems = document.querySelectorAll('.social-sidebar-item');
+
+    if (!sidebarContainer || !sidebarToggle) return;
+
+    // Toggle sidebar state
+    function toggleSidebar() {
+        const isCollapsed = sidebarContainer.classList.toggle('collapsed');
+        sidebarToggle.setAttribute('aria-expanded', !isCollapsed);
+        
+        // Update chevron icon direction
+        const icon = sidebarToggle.querySelector('i');
+        if (icon) {
+            if (isCollapsed) {
+                icon.className = 'fa-solid fa-chevron-right';
+            } else {
+                icon.className = 'fa-solid fa-chevron-left';
+            }
+        }
+    }
+
+    // Toggle click event
+    sidebarToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidebar();
+    });
+
+    // Auto collapse on link selection (specifically for mobile)
+    sidebarItems.forEach(item => {
+        item.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                sidebarContainer.classList.add('collapsed');
+                sidebarToggle.setAttribute('aria-expanded', 'false');
+                const icon = sidebarToggle.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-chevron-right';
+            }
+        });
+    });
+
+    // Close on click outside (premium UX)
+    document.addEventListener('click', (e) => {
+        if (!sidebarContainer.contains(e.target) && !sidebarContainer.classList.contains('collapsed')) {
+            sidebarContainer.classList.add('collapsed');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-chevron-right';
+        }
+    });
+
+    // Close on Escape key press (accessibility)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !sidebarContainer.classList.contains('collapsed')) {
+            sidebarContainer.classList.add('collapsed');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+            const icon = sidebarToggle.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-chevron-right';
+            sidebarToggle.focus();
+        }
+    });
+}
+

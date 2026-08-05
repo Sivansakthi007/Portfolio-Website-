@@ -2,43 +2,87 @@
    Responsive Grid & Viewport Breakpoints - css/responsive.css
    ========================================================================== */
 
-/* Laptop / Small Desktop (1024px) */
-@media screen and (max-width: 1024px) {
+/* 1. Global Responsive Base Rules (Ensures no horizontal scroll, fluid images) */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+   Breakpoints Configuration
+   ========================================================================== */
+
+/* Breakpoint 1: 1440px - Large Desktop / High Resolution Screens */
+@media screen and (max-width: 1440px) {
+    .container {
+        max-width: 1280px;
+    }
+}
+
+/* Breakpoint 2: 1200px - Small Desktop / Laptop */
+@media screen and (max-width: 1200px) {
+    .container {
+        max-width: 1000px;
+        padding: 0 1.5rem;
+    }
+    .section-padding {
+        padding: 7rem 0;
+    }
+    .hero-grid {
+        gap: 3rem;
+    }
+    .nav-menu {
+        gap: 1rem; /* Prevent link wrapping on compact screens */
+    }
+    .nav-link {
+        font-size: 0.85rem;
+    }
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.8rem;
+    }
+}
+
+/* Breakpoint 3: 992px - Tablet / Large Mobile Transition */
+@media screen and (max-width: 992px) {
     .container {
         padding: 0 1.5rem;
     }
-    
     .section-padding {
         padding: 6rem 0;
     }
-    
-    .hero-title {
-        font-size: 3.2rem;
-    }
-    
     .hero-grid {
-        gap: 2rem;
+        gap: 2.5rem;
     }
-    
-    .about-grid, .resume-wrapper, .contact-grid {
-        gap: 3rem;
+    .about-grid {
+        gap: 3.5rem;
     }
-    
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
     }
-    
     .projects-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet/medium screen */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
     }
-    
     .achievements-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
     }
-
-    /* Mobile Navigation menu configuration triggered at 1024px */
+    
+    /* Navigation Hamburger Menu Triggered at 992px */
     .hamburger {
-        display: block;
+        display: flex !important;
         z-index: 101;
     }
     
@@ -59,7 +103,7 @@
         left: 0;
         top: -100%;
         flex-direction: column;
-        background: rgba(6, 6, 8, 0.95);
+        background: rgba(6, 6, 8, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         width: 100%;
@@ -67,10 +111,11 @@
         margin-top: 70px;
         padding: 3rem 0;
         text-align: center;
-        transition: 0.5s ease-in-out;
+        transition: var(--transition-slow);
         z-index: 100;
         border-bottom: 1px solid var(--border-color);
         overflow-y: auto;
+        gap: 0;
     }
     
     .nav-menu.active {
@@ -78,72 +123,173 @@
     }
     
     .nav-menu li {
-        margin: 1.2rem 0;
+        margin: 1rem 0;
+        width: 100%;
     }
     
     .nav-link {
         font-size: 1.1rem;
+        display: block;
+        padding: 0.8rem 0;
+    }
+
+    .nav-link::after {
+        display: none; /* Hide desktop animated lines on mobile navigation */
     }
 }
 
-/* Tablet (768px) */
+/* Breakpoint 4: 768px - Tablet Portrait */
 @media screen and (max-width: 768px) {
-    /* Hero section changes */
+    /* Hero section centering & vertical stack */
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
         padding-top: 2rem;
-        gap: 3rem;
+        gap: 3.5rem;
+    }
+    
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
     
     .hero-image-area {
-        order: -1; /* Place profile image above text on tablet */
+        order: -1; /* Image above text */
     }
     
     .profile-frame {
-        width: 280px;
-        height: 330px;
+        width: min(280px, 80vw);
+        height: auto;
+        aspect-ratio: 320/380;
     }
     
     .hero-description {
-        margin: 0 auto 2.5rem;
+        margin: 0 auto 2.5rem auto;
     }
     
     .hero-buttons {
         justify-content: center;
         flex-wrap: wrap;
+        width: 100%;
     }
     
     .hero-socials {
         justify-content: center;
     }
     
-    /* About section layout change */
+    /* About section layout stack & center alignment */
     .about-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
+        text-align: center;
+    }
+    
+    .about-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
-    /* Stack Grids to 1 Column on Tablet/Mobile instead of 480px to prevent narrow layouts */
+    .about-info h3, .about-timeline h3 {
+        display: inline-block;
+        width: 100%;
+    }
+    
+    .about-highlights {
+        width: 100%;
+    }
+    
+    .highlight-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    
+    .highlight-icon {
+        margin: 0 auto;
+    }
+
+    .info-timeline {
+        align-items: center;
+        width: 100%;
+    }
+
+    .timeline-detail {
+        width: 100%;
+        align-items: center;
+    }
+
+    /* Grids vertical stacking */
     .skills-grid {
         grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
     }
     
     .projects-grid {
         grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
     }
     
     .achievements-grid {
         grid-template-columns: 1fr;
-    }
-
-    /* Hide Swiper next/prev navigation buttons on touch screens */
-    .cert-swiper .swiper-button-next,
-    .cert-swiper .swiper-button-prev {
-        display: none !important;
+        max-width: 450px;
+        margin: 0 auto;
     }
     
-    /* Education timeline spacing */
+    /* Resume layout stack */
+    .resume-wrapper {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        text-align: center;
+    }
+
+    .resume-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .resume-btn-group {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Contact grid stack */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        text-align: center;
+    }
+    
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .contact-list {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+    
+    .contact-socials {
+        justify-content: center;
+    }
+    
+    .contact-form-container {
+        padding: 2.5rem;
+    }
+
+    /* Education vertical timeline layout adjustments */
     .education-timeline {
         padding-left: 0;
     }
@@ -159,40 +305,33 @@
     .education-item {
         padding-left: 2.5rem;
     }
-    
-    /* Internship card headers */
+
+    /* Internship layout adjustments */
     .internship-header {
         flex-direction: column;
+        align-items: center;
+        text-align: center;
         gap: 1rem;
     }
     
     .intern-badge {
-        align-self: flex-start;
+        align-self: center;
     }
     
     .internship-card {
         padding: 2rem;
     }
-    
-    /* Resume & Contact Grid adjustments */
-    .resume-wrapper {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-    
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 4rem;
-    }
-    
-    .contact-form-container {
-        padding: 2rem;
-    }
 
-    /* Modals adjustment */
+    /* Swiper Navigation hidden on touch screens */
+    .cert-swiper .swiper-button-next,
+    .cert-swiper .swiper-button-prev {
+        display: none !important;
+    }
+    
+    /* Lightbox & Modal Modifications */
     .lightbox-btn {
-        width: 40px;
-        height: 40px;
+        width: 44px; /* Ensure 44px tap targets for lightbox navigation */
+        height: 44px;
     }
     
     .lightbox-prev {
@@ -204,42 +343,51 @@
     }
     
     .lightbox-content {
-        max-width: 90%;
+        max-width: 92%;
     }
 }
 
-/* Mobile Screen (480px) */
-@media screen and (max-width: 480px) {
+/* Breakpoint 5: 576px - Mobile Landscape */
+@media screen and (max-width: 576px) {
+    .container {
+        padding: 0 1.2rem;
+    }
     .section-padding {
-        padding: 4.5rem 0;
+        padding: 5rem 0;
     }
-    
-    .section-header {
-        margin-bottom: 2.5rem;
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
     }
-    
+    .footer-socials {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .contact-form-container {
+        padding: 2rem;
+    }
+}
+
+/* Breakpoint 6: 480px - Mobile Portrait */
+@media screen and (max-width: 480px) {
     .section-title {
         font-size: 2rem;
     }
-    
-    .hero-title {
-        font-size: 2.5rem;
+    .section-header {
+        margin-bottom: 3rem;
     }
-    
-    .hero-subtitle {
-        font-size: 1.3rem;
-    }
-    
     .profile-frame {
-        width: 240px;
-        height: 280px;
+        width: min(240px, 80vw);
+        height: auto;
+        aspect-ratio: 320/380;
     }
-
-    /* Stack hero call-to-action buttons on mobile */
+    
+    /* Buttons stack vertically & full width */
     .hero-buttons {
         flex-direction: column;
         width: 100%;
-        gap: 1rem;
+        gap: 0.8rem;
     }
     
     .hero-buttons .btn {
@@ -249,17 +397,23 @@
     .resume-btn-group {
         flex-direction: column;
         width: 100%;
+        gap: 0.8rem;
     }
     
     .resume-btn-group .btn {
         width: 100%;
     }
     
-    /* Splash Screen Font adjustment */
-    .splash-text {
-        font-size: 3rem;
+    .project-links {
+        flex-direction: column;
+        gap: 0.8rem;
     }
     
+    .project-btn {
+        width: 100%;
+    }
+    
+    /* Video Player Modal Adjustments */
     .modal-wrapper {
         width: 95%;
     }
@@ -271,30 +425,73 @@
     .modal-header h3 {
         font-size: 0.95rem;
     }
+}
+
+/* Breakpoint 7: 375px - Compact Mobile (e.g. iPhone) */
+@media screen and (max-width: 375px) {
+    .container {
+        padding: 0 1.2rem;
+    }
     
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 1.5rem;
+    .profile-frame {
+        width: min(220px, 80vw);
+    }
+    
+    .contact-form-container {
+        padding: 1.5rem 1.2rem;
+    }
+    
+    .skills-card {
+        padding: 1.5rem;
+    }
+    
+    .project-info {
+        padding: 1.5rem;
+    }
+    
+    .internship-card {
+        padding: 1.5rem;
+    }
+    
+    .education-card {
+        padding: 1.5rem 1.2rem;
     }
 }
 
-/* Very Small Mobile Screen (360px) */
-@media screen and (max-width: 360px) {
+/* Breakpoint 8: 320px - Extra Small Mobile */
+@media screen and (max-width: 320px) {
     .container {
         padding: 0 1rem;
     }
     
-    .hero-title {
-        font-size: 2.1rem;
-    }
-    
     .profile-frame {
-        width: 200px;
-        height: 245px;
+        width: min(180px, 85vw);
     }
     
-    .splash-text {
-        font-size: 2.4rem;
+    .section-padding {
+        padding: 4rem 0;
+    }
+
+    .theme-toggle-btn {
+        width: 44px; /* Maintain 44px for accessibility touch even on small screens */
+        height: 44px;
+    }
+    
+    .hamburger {
+        width: 44px;
+        height: 44px;
+    }
+
+    .social-icon, .contact-socials a {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .hero-title {
+        font-size: 1.9rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.15rem;
     }
 }

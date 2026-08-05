@@ -21,8 +21,13 @@ function initNavigation() {
 
     // Toggle Mobile menu
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
+        const isActive = hamburger.classList.toggle('active');
         navMenu.classList.toggle('active');
+        if (isActive) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
     });
 
     // Close Mobile menu when link clicked
@@ -30,7 +35,17 @@ function initNavigation() {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            document.body.style.overflow = '';
         });
+    });
+
+    // Close mobile menu and reset scrolling when screen is resized above tablet breakpoint
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
     });
 
     // Track scroll events (Progress Bar & Back to Top button)

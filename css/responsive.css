@@ -35,11 +35,8 @@
     .achievements-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
 
-/* Tablet (768px) */
-@media screen and (max-width: 768px) {
-    /* Mobile Navigation menu configuration */
+    /* Mobile Navigation menu configuration triggered at 1024px */
     .hamburger {
         display: block;
         z-index: 101;
@@ -87,7 +84,10 @@
     .nav-link {
         font-size: 1.1rem;
     }
+}
 
+/* Tablet (768px) */
+@media screen and (max-width: 768px) {
     /* Hero section changes */
     .hero-grid {
         grid-template-columns: 1fr;
@@ -122,6 +122,25 @@
     .about-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
+    }
+
+    /* Stack Grids to 1 Column on Tablet/Mobile instead of 480px to prevent narrow layouts */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hide Swiper next/prev navigation buttons on touch screens */
+    .cert-swiper .swiper-button-next,
+    .cert-swiper .swiper-button-prev {
+        display: none !important;
     }
     
     /* Education timeline spacing */
@@ -195,6 +214,10 @@
         padding: 4.5rem 0;
     }
     
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+    
     .section-title {
         font-size: 2rem;
     }
@@ -211,17 +234,16 @@
         width: 240px;
         height: 280px;
     }
-    
-    .skills-grid {
-        grid-template-columns: 1fr; /* 1 column on mobile */
+
+    /* Stack hero call-to-action buttons on mobile */
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
     }
     
-    .projects-grid {
-        grid-template-columns: 1fr; /* 1 column on mobile */
-    }
-    
-    .achievements-grid {
-        grid-template-columns: 1fr; /* 1 column on mobile */
+    .hero-buttons .btn {
+        width: 100%;
     }
     
     .resume-btn-group {
@@ -254,5 +276,25 @@
         flex-direction: column;
         text-align: center;
         gap: 1.5rem;
+    }
+}
+
+/* Very Small Mobile Screen (360px) */
+@media screen and (max-width: 360px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2.1rem;
+    }
+    
+    .profile-frame {
+        width: 200px;
+        height: 245px;
+    }
+    
+    .splash-text {
+        font-size: 2.4rem;
     }
 }

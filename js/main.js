@@ -13,42 +13,93 @@ document.addEventListener('DOMContentLoaded', () => {
    1. Navigation: Mobile Menu, Scroll Progress, Active Links
    -------------------------------------------------------------------------- */
 function initNavigation() {
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('nav-menu');
+    const floatingMenuBtn = document.getElementById('floating-menu-btn');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const drawerLinks = document.querySelectorAll('.drawer-menu-item');
     const navLinks = document.querySelectorAll('.nav-link');
     const scrollProgressBar = document.getElementById('scroll-progress');
     const backToTopBtn = document.getElementById('back-to-top');
 
-    // Toggle Mobile menu
-    hamburger.addEventListener('click', () => {
-        const isActive = hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        if (isActive) {
-            document.body.style.overflow = 'hidden';
-        } else {
+    // Toggle Mobile menu drawer state
+    function toggleMobileMenu(forceClose = false) {
+        let isOpening = false;
+        if (forceClose) {
+            if (floatingMenuBtn) floatingMenuBtn.classList.remove('active');
+            if (mobileMenuDrawer) mobileMenuDrawer.classList.remove('active');
+            if (mobileMenuOverlay) mobileMenuOverlay.classList.remove('active');
             document.body.style.overflow = '';
+        } else {
+            if (!floatingMenuBtn) return;
+            const isActive = floatingMenuBtn.classList.toggle('active');
+            if (mobileMenuDrawer) mobileMenuDrawer.classList.toggle('active');
+            if (mobileMenuOverlay) mobileMenuOverlay.classList.toggle('active');
+            isOpening = isActive;
+            if (isActive) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Reset scroll position of drawer when opening
+        if (isOpening && mobileMenuDrawer) {
+            mobileMenuDrawer.scrollTop = 0;
+            mobileMenuDrawer.style.setProperty('--drawer-scroll', '0px');
+        }
+    }
+
+    if (floatingMenuBtn) {
+        floatingMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileMenu();
+        });
+    }
+
+    // Close Mobile menu when clicking overlay
+    if (mobileMenuOverlay) {
+        mobileMenuOverlay.addEventListener('click', () => {
+            toggleMobileMenu(true);
+        });
+    }
+
+    // Close mobile menu and reset scrolling when screen is resized above mobile breakpoint
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 992) {
+            toggleMobileMenu(true);
         }
     });
 
-    // Close Mobile menu when link clicked
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
+    // Handle ripple effect and auto-scroll/auto-close on drawer items
+    drawerLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Ripple animation coordinates
+            const rect = this.getBoundingClientRect();
+            const circle = document.createElement('span');
+            const diameter = Math.max(rect.width, rect.height);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${e.clientX - rect.left - radius}px`;
+            circle.style.top = `${e.clientY - rect.top - radius}px`;
+            circle.classList.add('ripple');
+
+            // Clear previous ripples
+            const existingRipple = this.querySelector('.ripple');
+            if (existingRipple) {
+                existingRipple.remove();
+            }
+
+            this.appendChild(circle);
+
+            // Auto-close menu after selecting an item with a minor delay for animation visibility
+            setTimeout(() => {
+                toggleMobileMenu(true);
+            }, 300);
         });
     });
 
-    // Close mobile menu and reset scrolling when screen is resized above tablet breakpoint
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 1024) {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-
-    // Track scroll events (Progress Bar & Back to Top button)
+    // Track scroll events (Progress Bar, Back to Top, Parallax offset)
     window.addEventListener('scroll', () => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -67,13 +118,27 @@ function initNavigation() {
                 backToTopBtn.classList.remove('active');
             }
         }
+
+        // Subtle scroll parallax for the floating menu button
+        if (floatingMenuBtn) {
+            const parallaxVal = Math.min(window.scrollY * 0.04, 15);
+            document.documentElement.style.setProperty('--scroll-offset', `${parallaxVal}px`);
+        }
     });
 
-    // Intersection Observer for Active menu link highlights
+    // Scroll parallax within drawer scroll itself
+    if (mobileMenuDrawer) {
+        mobileMenuDrawer.addEventListener('scroll', () => {
+            const drawerScroll = mobileMenuDrawer.scrollTop;
+            mobileMenuDrawer.style.setProperty('--drawer-scroll', `${drawerScroll}px`);
+        });
+    }
+
+    // Intersection Observer for Active menu link highlights (both desktop and mobile drawer)
     const sections = document.querySelectorAll('section[id]');
     const observerOptions = {
         root: null,
-        rootMargin: '-30% 0px -60% 0px', // Trigger highlights when section occupies the middle view area
+        rootMargin: '-35% 0px -55% 0px',
         threshold: 0
     };
 
@@ -81,7 +146,17 @@ function initNavigation() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
+                
+                // Highlight desktop links
                 navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Highlight mobile drawer links
+                drawerLinks.forEach(link => {
                     link.classList.remove('active');
                     if (link.getAttribute('href') === `#${id}`) {
                         link.classList.add('active');
